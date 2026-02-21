@@ -156,6 +156,12 @@ class Notification(BaseModel):
 
 # ============= AUTH HELPER =============
 
+# Root endpoint
+@api_router.get("/")
+async def root():
+    """Root endpoint - Hello World"""
+    return {"message": "Hello World"}
+
 async def get_current_user(
     request: Request,
     session_token: Optional[str] = Cookie(None)
