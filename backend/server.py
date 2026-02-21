@@ -594,7 +594,8 @@ async def get_connections(
     if status:
         query["status"] = status
     
-    connections = await db.connections.find(query, {"_id": 0}).to_list(None)
+    # Add limit to prevent unbounded query - max 1000 connections per user
+    connections = await db.connections.find(query, {"_id": 0}).limit(1000).to_list(1000)
     return [Connection(**conn) for conn in connections]
 
 # ============= MESSAGE ROUTES =============
