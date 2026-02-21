@@ -710,6 +710,10 @@ async def get_conversations(
         other_user_id = conv["_id"]
         last_msg = conv["last_message"]
         
+        # Remove MongoDB _id from last_message
+        if "_id" in last_msg:
+            del last_msg["_id"]
+        
         # Get other user info
         other_user = await db.users.find_one({"user_id": other_user_id}, {"_id": 0, "name": 1, "picture": 1, "user_id": 1})
         
