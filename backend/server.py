@@ -820,9 +820,6 @@ async def join_room(sid, data):
 # Include the router in the main app
 app.include_router(api_router)
 
-# Wrap FastAPI app with Socket.IO
-socket_app = socketio.ASGIApp(sio, other_asgi_app=app)
-
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
@@ -830,6 +827,10 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Mount Socket.IO on a subpath instead of wrapping the entire app
+socket_app = socketio.ASGIApp(sio)
+app.mount("/ws", socket_app)
 
 @app.on_event("shutdown")
 async def shutdown_db_client():
