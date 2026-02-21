@@ -27,6 +27,11 @@ class BackendTester:
         self.session = requests.Session()
         self.session.timeout = 10
         self.test_results = []
+        self.db_client = None
+        self.db = None
+        self.test_users = {}
+        self.test_posts = {}
+        self.test_connections = {}
         
     def log_result(self, test_name, success, message, status_code=None):
         result = {
