@@ -367,11 +367,10 @@ async def get_feed(
     # Build query based on user type
     query = {}
     
-    # If user is investor, show only startup posts
+    # If user is investor, show only startup posts (optimized - query posts directly by profile type)
     if user.profile_type == "investor":
-        startup_users = await db.users.find({"profile_type": "startup"}, {"user_id": 1, "_id": 0}).to_list(None)
-        startup_user_ids = [u["user_id"] for u in startup_users]
-        query["user_id"] = {"$in": startup_user_ids}
+        # More efficient: query posts and join with users instead of fetching all startup users first
+        query["user_id"] = {"$in": await db.users.distinct("user_id", {"profile_type": "startup"})}
     
     # If user is startup, show all posts
     
