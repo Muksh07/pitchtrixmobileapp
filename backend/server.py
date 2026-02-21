@@ -700,6 +700,17 @@ async def get_conversations(
                 },
                 "last_message": {"$first": "$$ROOT"}
             }
+        },
+        {
+            "$project": {
+                "_id": 1,
+                "last_message.message_id": 1,
+                "last_message.sender_id": 1,
+                "last_message.receiver_id": 1,
+                "last_message.content": 1,
+                "last_message.read": 1,
+                "last_message.created_at": 1
+            }
         }
     ]
     
